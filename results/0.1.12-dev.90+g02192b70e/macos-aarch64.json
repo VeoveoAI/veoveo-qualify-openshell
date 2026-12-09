@@ -1,0 +1,801 @@
+{
+  "format": "https://veoveo.ai/formats/openshell-qualification",
+  "harnessVersion": "0.1.0",
+  "startedAt": "2026-12-09T14:40:53.382Z",
+  "durationMs": 259001,
+  "streamSeconds": 15,
+  "host": {
+    "id": "macos-aarch64",
+    "os": "macos",
+    "arch": "aarch64",
+    "dockerServer": "29.8.2",
+    "dockerKernel": "7.0.14-linuxkit",
+    "openshell": "0.1.12-dev.90+g02192b70e",
+    "computeDriver": "docker"
+  },
+  "outcomes": [
+    {
+      "id": "exposure.http",
+      "rule": "exposed HTTP answers health, MCP POST and form tokens, passes one Bearer header and refuses Basic",
+      "status": "pass",
+      "details": {
+        "base": "http://default--vv-qual-0a86-server.openshell.localhost:18080",
+        "basicAuth": {
+          "body": "Invalid service request",
+          "status": 400
+        },
+        "bearerAuth": {
+          "body": {
+            "authorization": {
+              "bearerLen": 18,
+              "bearerSha256": "dd67bc06bfafd3ffb9e488a5abb91de123b650be0cb7e71aa25b81ea295314fe"
+            }
+          },
+          "status": 200
+        },
+        "body8mib": {
+          "contentMatches": true,
+          "expectedBytes": 8388608,
+          "firstMismatch": null,
+          "mibPerS": 86.23876400533698,
+          "receivedBytes": 8388608,
+          "seconds": 0.092765708,
+          "sha256": "bdf23837181f5808331800c1ae2b4f7d7a839536b10d58491471c50dde23833a",
+          "test": "big"
+        },
+        "formToken": {
+          "body": {
+            "authorization": "absent",
+            "fields": [
+              "client_assertion",
+              "grant_type"
+            ]
+          },
+          "status": 200
+        },
+        "healthz": {
+          "body": "ok",
+          "status": 200
+        },
+        "mcpPost": {
+          "body": {
+            "id": 1,
+            "jsonrpc": "2.0",
+            "result": {
+              "method": "tools/list",
+              "serverMs": 1796827259085
+            }
+          },
+          "status": 200
+        },
+        "test": "http"
+      }
+    },
+    {
+      "id": "exposure.websocket",
+      "rule": "an exposed WebSocket upgrades and echoes every message",
+      "status": "pass",
+      "details": {
+        "echoed": 30,
+        "error": null,
+        "expected": 30,
+        "rttMs": {
+          "count": 30,
+          "max": 5,
+          "min": 1,
+          "p50": 2,
+          "p99": 5
+        },
+        "test": "ws",
+        "upgradeStatus": 101,
+        "url": "ws://default--vv-qual-0a86-server.openshell.localhost:18080/ws"
+      }
+    },
+    {
+      "id": "exposure.sse",
+      "rule": "ten exposed SSE streams deliver every event without buffering",
+      "status": "pass",
+      "details": {
+        "completeStreams": 10,
+        "errors": [
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null
+        ],
+        "expectedPerStream": 30,
+        "firstStream": {
+          "error": null,
+          "latenessMs": {
+            "count": 30,
+            "max": 5,
+            "min": 1,
+            "p50": 2,
+            "p99": 5
+          },
+          "maxGapMs": 503,
+          "received": 30
+        },
+        "streams": 10,
+        "test": "sse",
+        "url": "http://default--vv-qual-0a86-server.openshell.localhost:18080/sse?interval_ms=500&count=30",
+        "worstMaxGapMs": 504,
+        "worstP99LatenessMs": 13
+      }
+    },
+    {
+      "id": "exposure.frames",
+      "rule": "an exposed length-framed binary stream delivers every frame without buffering",
+      "status": "pass",
+      "details": {
+        "error": null,
+        "expected": 150,
+        "frameBytes": 65536,
+        "latenessMs": {
+          "count": 150,
+          "max": 8,
+          "min": 2,
+          "p50": 4,
+          "p99": 8
+        },
+        "maxGapMs": 105,
+        "received": 150,
+        "test": "frames",
+        "url": "http://default--vv-qual-0a86-server.openshell.localhost:18080/frames?interval_ms=100&count=150&frame_bytes=65536"
+      }
+    },
+    {
+      "id": "exposure.burst",
+      "rule": "fifty simultaneous exposed SSE opens either stream completely or are refused with 502 at setup",
+      "status": "pass",
+      "details": {
+        "completeStreams": 50,
+        "refused": 0,
+        "report": {
+          "completeStreams": 50,
+          "errors": [
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null
+          ],
+          "expectedPerStream": 10,
+          "firstStream": {
+            "error": null,
+            "latenessMs": {
+              "count": 10,
+              "max": 7,
+              "min": 1,
+              "p50": 3,
+              "p99": 7
+            },
+            "maxGapMs": 504,
+            "received": 10
+          },
+          "streams": 50,
+          "test": "sse",
+          "url": "http://default--vv-qual-0a86-server.openshell.localhost:18080/sse?interval_ms=500&count=10",
+          "worstMaxGapMs": 506,
+          "worstP99LatenessMs": 70
+        }
+      }
+    },
+    {
+      "id": "exposure.grpc_native",
+      "rule": "limit: exposure relays HTTP/1.1, so native gRPC through exposure fails",
+      "status": "limit_lifted",
+      "details": {
+        "chatError": null,
+        "chatRttMs": {
+          "count": 6,
+          "max": 12,
+          "min": 3,
+          "p50": 4,
+          "p99": 12
+        },
+        "expected": 6,
+        "test": "grpc",
+        "ticksError": null,
+        "ticksLatenessMs": {
+          "count": 6,
+          "max": 2,
+          "min": 2,
+          "p50": 2,
+          "p99": 2
+        },
+        "ticksMaxGapMs": 501,
+        "url": "http://default--vv-qual-0a86-server--grpc.openshell.localhost:18080"
+      }
+    },
+    {
+      "id": "forward.grpc",
+      "rule": "native gRPC through a port forward streams in both directions",
+      "status": "pass",
+      "details": {
+        "chatError": null,
+        "chatRttMs": {
+          "count": 30,
+          "max": 9,
+          "min": 2,
+          "p50": 4,
+          "p99": 9
+        },
+        "expected": 30,
+        "test": "grpc",
+        "ticksError": null,
+        "ticksLatenessMs": {
+          "count": 30,
+          "max": 5,
+          "min": 1,
+          "p50": 2,
+          "p99": 5
+        },
+        "ticksMaxGapMs": 504,
+        "url": "http://127.0.0.1:57951"
+      }
+    },
+    {
+      "id": "outbound.http",
+      "rule": "a sandbox reaches an uninspected HTTP endpoint on the gateway host",
+      "status": "pass",
+      "details": {
+        "base": "http://host.openshell.internal:57927",
+        "basicAuth": {
+          "body": {
+            "authorization": {
+              "otherScheme": "Basic"
+            }
+          },
+          "status": 200
+        },
+        "bearerAuth": {
+          "body": {
+            "authorization": {
+              "bearerLen": 18,
+              "bearerSha256": "dd67bc06bfafd3ffb9e488a5abb91de123b650be0cb7e71aa25b81ea295314fe"
+            }
+          },
+          "status": 200
+        },
+        "body8mib": {
+          "contentMatches": true,
+          "expectedBytes": 8388608,
+          "firstMismatch": null,
+          "mibPerS": 357.2392160421128,
+          "receivedBytes": 8388608,
+          "seconds": 0.022393958,
+          "sha256": "bdf23837181f5808331800c1ae2b4f7d7a839536b10d58491471c50dde23833a",
+          "test": "big"
+        },
+        "formToken": {
+          "body": {
+            "authorization": "absent",
+            "fields": [
+              "client_assertion",
+              "grant_type"
+            ]
+          },
+          "status": 200
+        },
+        "healthz": {
+          "body": "ok",
+          "status": 200
+        },
+        "mcpPost": {
+          "body": {
+            "id": 1,
+            "jsonrpc": "2.0",
+            "result": {
+              "method": "tools/list",
+              "serverMs": 1796827324837
+            }
+          },
+          "status": 200
+        },
+        "test": "http"
+      }
+    },
+    {
+      "id": "outbound.sse",
+      "rule": "ten outbound SSE streams deliver every event without buffering",
+      "status": "pass",
+      "details": {
+        "completeStreams": 10,
+        "errors": [
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null
+        ],
+        "expectedPerStream": 30,
+        "firstStream": {
+          "error": null,
+          "latenessMs": {
+            "count": 30,
+            "max": 1,
+            "min": 0,
+            "p50": 0,
+            "p99": 1
+          },
+          "maxGapMs": 503,
+          "received": 30
+        },
+        "streams": 10,
+        "test": "sse",
+        "url": "http://host.openshell.internal:57927/sse?interval_ms=500&count=30",
+        "worstMaxGapMs": 506,
+        "worstP99LatenessMs": 6
+      }
+    },
+    {
+      "id": "outbound.frames",
+      "rule": "an outbound length-framed binary stream delivers every frame",
+      "status": "pass",
+      "details": {
+        "error": null,
+        "expected": 150,
+        "frameBytes": 65536,
+        "latenessMs": {
+          "count": 150,
+          "max": 3,
+          "min": 0,
+          "p50": 0,
+          "p99": 2
+        },
+        "maxGapMs": 105,
+        "received": 150,
+        "test": "frames",
+        "url": "http://host.openshell.internal:57927/frames?interval_ms=100&count=150&frame_bytes=65536"
+      }
+    },
+    {
+      "id": "outbound.websocket",
+      "rule": "an outbound WebSocket to an uninspected endpoint echoes every message",
+      "status": "pass",
+      "details": {
+        "echoed": 30,
+        "error": null,
+        "expected": 30,
+        "rttMs": {
+          "count": 30,
+          "max": 2,
+          "min": 1,
+          "p50": 1,
+          "p99": 2
+        },
+        "test": "ws",
+        "upgradeStatus": 101,
+        "url": "ws://host.openshell.internal:57927/ws"
+      }
+    },
+    {
+      "id": "outbound.grpc",
+      "rule": "outbound native gRPC streams in both directions on an uninspected endpoint",
+      "status": "pass",
+      "details": {
+        "chatError": null,
+        "chatRttMs": {
+          "count": 30,
+          "max": 11,
+          "min": 0,
+          "p50": 1,
+          "p99": 11
+        },
+        "expected": 30,
+        "test": "grpc",
+        "ticksError": null,
+        "ticksLatenessMs": {
+          "count": 30,
+          "max": 5,
+          "min": 0,
+          "p50": 0,
+          "p99": 5
+        },
+        "ticksMaxGapMs": 506,
+        "url": "http://host.openshell.internal:57928"
+      }
+    },
+    {
+      "id": "outbound.grpc_tcp",
+      "rule": "outbound native gRPC streams in both directions on a tcp endpoint",
+      "status": "pass",
+      "details": {
+        "chatError": null,
+        "chatRttMs": {
+          "count": 30,
+          "max": 5,
+          "min": 0,
+          "p50": 1,
+          "p99": 5
+        },
+        "expected": 30,
+        "test": "grpc",
+        "ticksError": null,
+        "ticksLatenessMs": {
+          "count": 30,
+          "max": 2,
+          "min": 0,
+          "p50": 0,
+          "p99": 2
+        },
+        "ticksMaxGapMs": 502,
+        "url": "http://host.openshell.internal:57931"
+      }
+    },
+    {
+      "id": "outbound.mcp_policy",
+      "rule": "MCP 2026-07-28 inspection allows tools/list, server/discover and an allowed tool, denies a denied tool and rejects a missing Mcp-Method header",
+      "status": "pass",
+      "details": {
+        "allowedTool": 200,
+        "deniedTool": 403,
+        "missingMethodHeader": 400,
+        "serverDiscover": 200,
+        "test": "mcp_policy",
+        "toolsList": 200
+      }
+    },
+    {
+      "id": "outbound.mcp_upgrade",
+      "rule": "limit: endpoints inspected as MCP refuse WebSocket upgrades with 403",
+      "status": "limit",
+      "details": {
+        "connectError": "HTTP error: 403 Forbidden",
+        "test": "ws",
+        "url": "ws://host.openshell.internal:57929/ws"
+      }
+    },
+    {
+      "id": "outbound.websocket_inspected",
+      "rule": "an endpoint inspected as websocket upgrades and echoes",
+      "status": "pass",
+      "details": {
+        "echoed": 30,
+        "error": null,
+        "expected": 30,
+        "rttMs": {
+          "count": 30,
+          "max": 4,
+          "min": 1,
+          "p50": 2,
+          "p99": 4
+        },
+        "test": "ws",
+        "upgradeStatus": 101,
+        "url": "ws://host.openshell.internal:57930/ws"
+      }
+    },
+    {
+      "id": "outbound.https_rustls",
+      "rule": "a rustls HTTPS client trusts the TLS-inspecting proxy",
+      "status": "pass",
+      "details": {
+        "outcome": {
+          "status": 200
+        },
+        "test": "https",
+        "url": "https://index.crates.io/config.json"
+      }
+    },
+    {
+      "id": "outbound.docker_hub_token",
+      "rule": "a static Go client, the TLS stack buildctl fetches a pull token with, trusts the TLS-inspecting proxy and receives Docker Hub's anonymous pull token through a REST endpoint that allows only GET /token, which refuses POST /token and GET /v2/ with 403",
+      "status": "pass",
+      "details": {
+        "otherPath": {
+          "ms": 0,
+          "status": 403,
+          "token": false
+        },
+        "post": {
+          "ms": 1,
+          "status": 403,
+          "token": false
+        },
+        "token": {
+          "ms": 472,
+          "status": 200,
+          "token": true
+        }
+      }
+    },
+    {
+      "id": "postgres.inspected",
+      "rule": "PostgreSQL answers queries, keeps a session advisory lock for the whole stream and notifies every write in order through LISTEN/NOTIFY on an endpoint without a protocol, which OpenShell inspects",
+      "status": "pass",
+      "details": {
+        "address": "host.openshell.internal:57932",
+        "advisoryLock": {
+          "grantedAfterRelease": true,
+          "heldThroughStream": true,
+          "refusedAfterStream": true,
+          "refusedBeforeStream": true,
+          "releasedByHolder": true,
+          "sameSession": true
+        },
+        "error": null,
+        "expected": 30,
+        "firstWriteError": null,
+        "maxGapMs": 512,
+        "notified": 30,
+        "notifyLatencyMs": {
+          "count": 30,
+          "max": 15,
+          "min": 1,
+          "p50": 1,
+          "p99": 15
+        },
+        "outOfOrder": 0,
+        "queryLatencyMs": {
+          "count": 30,
+          "max": 15,
+          "min": 1,
+          "p50": 1,
+          "p99": 15
+        },
+        "serverVersion": "19.0 (Debian 19.0-1.pgdg13+1)",
+        "test": "postgres",
+        "tls": false,
+        "writeErrors": 0
+      }
+    },
+    {
+      "id": "postgres.tcp",
+      "rule": "PostgreSQL answers queries, keeps a session advisory lock for the whole stream and notifies every write in order through LISTEN/NOTIFY on a tcp endpoint",
+      "status": "pass",
+      "details": {
+        "address": "host.openshell.internal:57933",
+        "advisoryLock": {
+          "grantedAfterRelease": true,
+          "heldThroughStream": true,
+          "refusedAfterStream": true,
+          "refusedBeforeStream": true,
+          "releasedByHolder": true,
+          "sameSession": true
+        },
+        "error": null,
+        "expected": 30,
+        "firstWriteError": null,
+        "maxGapMs": 504,
+        "notified": 30,
+        "notifyLatencyMs": {
+          "count": 30,
+          "max": 8,
+          "min": 1,
+          "p50": 2,
+          "p99": 8
+        },
+        "outOfOrder": 0,
+        "queryLatencyMs": {
+          "count": 30,
+          "max": 8,
+          "min": 1,
+          "p50": 2,
+          "p99": 8
+        },
+        "serverVersion": "19.0 (Debian 19.0-1.pgdg13+1)",
+        "test": "postgres",
+        "tls": false,
+        "writeErrors": 0
+      }
+    },
+    {
+      "id": "transfer.outbound",
+      "rule": "a sandbox downloads a large body from the gateway host byte-exact",
+      "status": "pass",
+      "details": {
+        "contentMatches": true,
+        "expectedBytes": 536870912,
+        "firstMismatch": null,
+        "mibPerS": 415.6979986516202,
+        "receivedBytes": 536870912,
+        "seconds": 1.231663375,
+        "sha256": "c60cb63ec63c84da84c258015f0b706deeb33b703284ba3e8962421d25a2381c",
+        "test": "big"
+      }
+    },
+    {
+      "id": "transfer.inbound",
+      "rule": "the host downloads a large body from an exposed sandbox service byte-exact",
+      "status": "pass",
+      "details": {
+        "contentMatches": true,
+        "expectedBytes": 536870912,
+        "firstMismatch": null,
+        "mibPerS": 127.14550275554352,
+        "receivedBytes": 536870912,
+        "seconds": 4.0268825,
+        "sha256": "c60cb63ec63c84da84c258015f0b706deeb33b703284ba3e8962421d25a2381c",
+        "test": "big"
+      }
+    },
+    {
+      "id": "dev.installable",
+      "rule": "inside a sandbox, rustup adds a target, cargo installs a crate, Git fetches from GitHub and a Cargo Git dependency builds",
+      "status": "fail",
+      "details": {
+        "cargoGitDependency": {
+          "ok": false,
+          "outputTail": "error: failed to get `itoa` as a dependency of package `gitdep v0.0.0 (/sandbox/gitdep)`\n\nCaused by:\n  failed to load source for dependency `itoa`\n\nCaused by:\n  unable to update https://github.com/dtolnay/itoa?tag=1.0.15\n\nCaused by:\n  failed to clone into: /usr/local/cargo/git/db/itoa-a8525d7cabd73149\n\nCaused by:\n  SSL error: syscall failure: ; class=Os (2)\n",
+          "seconds": 11.843337375
+        },
+        "cargoInstall": {
+          "ok": true,
+          "outputTail": "/usr/local/cargo/bin/cargo-machete\n",
+          "seconds": 30.836300333
+        },
+        "gitFetch": {
+          "ok": false,
+          "outputTail": "fatal: unable to access 'https://github.com/NVIDIA/OpenShell/': GnuTLS, handshake failed: The TLS connection was non-properly terminated.\n",
+          "seconds": 0.242031208
+        },
+        "rustupTarget": {
+          "ok": true,
+          "outputTail": "info: downloading component rust-std\n",
+          "seconds": 2.810440417
+        }
+      }
+    },
+    {
+      "id": "dev.persistence",
+      "rule": "the workspace keeps a verified cache and Cargo output across stop, start and restart-policy replacement",
+      "status": "pass",
+      "details": {
+        "afterRestart": {
+          "ok": true,
+          "restartCount": 1
+        },
+        "afterStopStart": {
+          "error": null,
+          "ok": true
+        },
+        "prepare": {
+          "ok": true,
+          "outputTail": ""
+        }
+      }
+    },
+    {
+      "id": "gpu.device",
+      "rule": "a GPU sandbox sees the NVIDIA device",
+      "status": "skip",
+      "details": {
+        "reason": "this host has no NVIDIA GPU for sandboxes"
+      }
+    },
+    {
+      "id": "git.provider_push",
+      "rule": "with a GitHub provider attached, a sandbox pushes to the one repository its policy allows, is refused on another and holds only a placeholder for the token",
+      "status": "fail",
+      "details": {
+        "branch": "qualify-0a86",
+        "branchDeleted": {
+          "ok": false,
+          "outputTail": "bash: line 1: cd: /sandbox/allowed: No such file or directory\n"
+        },
+        "credentialHelper": {
+          "ok": true,
+          "outputTail": ""
+        },
+        "deniedRepository": "VeoveoAI/veoveo-core",
+        "placeholderOnly": true,
+        "provider": "vv-github",
+        "pushAllowed": {
+          "ok": false,
+          "outputTail": "fatal: unable to access 'https://github.com/VeoveoAI/veoveo-qualify-openshell.git/': GnuTLS, handshake failed: The TLS connection was non-properly terminated.\n"
+        },
+        "pushRefused": {
+          "ok": false,
+          "outputTail": "fatal: unable to access 'https://github.com/VeoveoAI/veoveo-core.git/': GnuTLS, handshake failed: The TLS connection was non-properly terminated.\n"
+        },
+        "pushRepository": "VeoveoAI/veoveo-qualify-openshell"
+      }
+    },
+    {
+      "id": "peer.exposure",
+      "rule": "limit: a sandbox cannot reach another sandbox's exposed service, because the exposure name resolves to its own loopback and requests to host.openshell.internal must carry that authority",
+      "status": "fail",
+      "details": {
+        "error": "openshell forward start 59561 vv-qual-0a86-peer failed"
+      }
+    },
+    {
+      "id": "peer.forward",
+      "rule": "a sandbox reaches another sandbox's service through a port forward on the gateway host, with MCP POST, bearer passthrough and SSE streams intact",
+      "status": "fail",
+      "details": {
+        "error": "openshell forward start 59561 vv-qual-0a86-peer failed"
+      }
+    },
+    {
+      "id": "sandbox.loopback_close",
+      "rule": "limit: inside a sandbox a closed loopback listener keeps completing TCP handshakes, while a port that never listened refuses",
+      "status": "fail",
+      "details": {
+        "error": "openshell forward start 59561 vv-qual-0a86-peer failed"
+      }
+    },
+    {
+      "id": "provider.bound_secret",
+      "rule": "an endpointless provider's secret reaches only the endpoint a sandbox policy binds it to: the sandbox holds a placeholder, the bound endpoint receives the value and another allowed endpoint is refused",
+      "status": "pass",
+      "details": {
+        "boundEndpointReceivedSecret": true,
+        "boundResponse": {
+          "authorization": {
+            "bearerLen": 48,
+            "bearerSha256": "26f195fb2cec5b31833737dc7f36e63cc6c367b0ba184c7e2f67a1d7f70d9739"
+          }
+        },
+        "placeholderOnly": true,
+        "unboundEndpointResponse": "{\"error\":\"credential_endpoint_mismatch\",\"message\":\"Credential is not authorized for this request endpoint\"} status=403"
+      }
+    },
+    {
+      "id": "lifecycle.fast_failure",
+      "rule": "a main process that exits at once under the on-failure restart policy keeps restarting or reports Error, and the sandbox deletes",
+      "status": "skip",
+      "details": {
+        "reason": "run with --lifecycle; on OpenShell 0.1.3 this scenario can leave a record that no API deletes"
+      }
+    }
+  ]
+}

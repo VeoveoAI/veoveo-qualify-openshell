@@ -255,19 +255,26 @@ pub async fn service_url(sandbox: &str, service: Option<&str>) -> anyhow::Result
 }
 
 /// Starts a background forward. The forward process outlives this call, so its output
-/// is discarded instead of piped: a piped output would stay open and block the caller.
+/// goes to a per-forward log file instead of a pipe: a pipe would stay open and block the
+/// caller. A failed start reports that file's text.
 pub async fn forward_start(port: u16, sandbox: &str) -> anyhow::Result<()> {
+    let log_path = std::env::temp_dir().join(format!("openshell-forward-{sandbox}-{port}.log"));
+    let log = std::fs::File::create(&log_path).context("create forward log")?;
     let status = Command::new("openshell")
         .args(["forward", "start", &port.to_string(), sandbox, "-d"])
         .env("NO_COLOR", "1")
         .stdin(Stdio::null())
-        .stdout(Stdio::null())
-        .stderr(Stdio::null())
+        .stdout(log.try_clone().context("clone forward log")?)
+        .stderr(log)
         .status()
         .await
         .context("run openshell forward start")?;
     if !status.success() {
-        bail!("openshell forward start {port} {sandbox} failed");
+        let output = std::fs::read_to_string(&log_path).unwrap_or_default();
+        bail!(
+            "openshell forward start {port} {sandbox} failed ({status}): {}",
+            output.trim()
+        );
     }
     Ok(())
 }
